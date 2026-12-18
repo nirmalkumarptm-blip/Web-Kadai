@@ -50,7 +50,6 @@ const products = [
   }
 ];
 
-// These are sample demonstration listings, not actual downloadable products.
 let cart = [];
 let currentUser = null;
 let showAll = false;
@@ -59,6 +58,55 @@ function formatPrice(price) {
   return "₹" + price.toLocaleString("en-IN");
 }
 
+// MOBILE MENU
+function toggleMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuButton = document.querySelector(".menu-toggle");
+
+  if (!navLinks || !menuButton) return;
+
+  const isOpen = navLinks.classList.toggle("active");
+
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.textContent = isOpen ? "✕" : "☰";
+}
+
+function closeMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuButton = document.querySelector(".menu-toggle");
+
+  if (!navLinks || !menuButton) return;
+
+  navLinks.classList.remove("active");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.textContent = "☰";
+}
+
+// Close menu after clicking navigation links
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+// Close menu when clicking outside navigation
+document.addEventListener("click", function(event) {
+  const navContainer = document.querySelector(".nav-container");
+
+  if (
+    navContainer &&
+    !navContainer.contains(event.target)
+  ) {
+    closeMenu();
+  }
+});
+
+// Close menu with Escape key
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
+// PRODUCTS
 function renderProducts() {
   const grid = document.getElementById("productGrid");
   const search = document.getElementById("searchInput").value.toLowerCase();
@@ -69,11 +117,11 @@ function renderProducts() {
     product.category.toLowerCase().includes(search)
   );
 
-  if (sort === "low") filtered.sort((a,b) => a.price - b.price);
-  if (sort === "high") filtered.sort((a,b) => b.price - a.price);
-  if (sort === "new") filtered.sort((a,b) => b.id - a.id);
+  if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+  if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+  if (sort === "new") filtered.sort((a, b) => b.id - a.id);
 
-  if (!showAll) filtered = filtered.slice(0,6);
+  if (!showAll) filtered = filtered.slice(0, 6);
 
   if (!filtered.length) {
     grid.innerHTML = '<div class="empty-state">No matching websites found.</div>';
@@ -111,7 +159,7 @@ function filterCategory(category) {
   document.getElementById("searchInput").value = category;
   showAll = true;
   renderProducts();
-  document.getElementById("explore").scrollIntoView({behavior:"smooth"});
+  document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
 }
 
 function showDetails(id) {
@@ -136,12 +184,13 @@ function showDetails(id) {
       Demo listing only. Actual preview and downloadable files will be added by the administrator.
     </p>
     <button class="primary-button" onclick="addToCart(${product.id});closeModal('productModal')">Add to Cart</button>
-    <button class="secondary-button" onclick="contactBeforePurchase('${product.name.replace(/'/g,"\\'")}')">Contact Before Purchase</button>
+    <button class="secondary-button" onclick="contactBeforePurchase('${product.name.replace(/'/g, "\\'")}')">Contact Before Purchase</button>
   `;
 
   openModal("productModal");
 }
 
+// CART
 function addToCart(id) {
   const product = products.find(item => item.id === id);
   if (!product) return;
@@ -153,7 +202,7 @@ function addToCart(id) {
     return;
   }
 
-  cart.push({...product});
+  cart.push({ ...product });
   updateCart();
   alert("Website added to your cart.");
 }
@@ -179,7 +228,7 @@ function updateCart() {
     `).join("");
   }
 
-  const total = cart.reduce((sum,item) => sum + item.price,0);
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
   document.getElementById("cartTotal").textContent = formatPrice(total);
 }
 
@@ -215,6 +264,7 @@ function contactBeforePurchase(productName) {
   window.location.href = "mailto:support@webkadai.com?subject=" + subject + "&body=" + body;
 }
 
+// MODALS
 function openModal(id) {
   document.getElementById(id).classList.add("active");
 }
@@ -225,13 +275,16 @@ function closeModal(id) {
 
 function openAuth(mode) {
   const signup = mode === "signup";
+
   document.getElementById("authTitle").textContent = signup ? "Create Account" : "Welcome Back";
   document.getElementById("authName").hidden = !signup;
   document.getElementById("authName").required = signup;
   document.getElementById("authSubmit").textContent = signup ? "Create Account" : "Login";
+
   document.getElementById("authSwitch").innerHTML = signup
-    ? 'Already have an account? <a href="#" onclick="openAuth(\\'login\\')">Login</a>'
-    : 'Don\\'t have an account? <a href="#" onclick="openAuth(\\'signup\\')">Sign Up</a>';
+    ? 'Already have an account? <a href="#" onclick="openAuth(\'login\')">Login</a>'
+    : 'Don\'t have an account? <a href="#" onclick="openAuth(\'signup\')">Sign Up</a>';
+
   document.getElementById("authMessage").textContent = "";
   openModal("authModal");
 }
@@ -247,30 +300,25 @@ function forgotPassword(event) {
   alert("Password reset will be enabled after Firebase integration.");
 }
 
-function toggleMenu() {
-  document.getElementById("navLinks").classList.toggle("active");
-}
-
-// Close mobile navigation after selecting a link
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("active");
-  });
-});
-
+// Close modal when clicking outside
 document.querySelectorAll(".modal").forEach(modal => {
   modal.addEventListener("click", event => {
-    if (event.target === modal) modal.classList.remove("active");
+    if (event.target === modal) {
+      modal.classList.remove("active");
+    }
   });
 });
 
+// PURCHASES
 function renderPurchases() {
   const purchaseList = document.getElementById("purchaseList");
+
   purchaseList.textContent = currentUser
     ? "No completed purchases yet."
     : "Please log in to view your purchases.";
 }
 
+// INITIALIZE
 updateCart();
 renderProducts();
 renderPurchases();
