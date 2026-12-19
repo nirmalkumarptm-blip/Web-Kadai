@@ -186,7 +186,7 @@ button {
 }
 
 /* ================================
-   HERO SECTION - UPDATED
+   HERO SECTION
 ================================ */
 
 .hero {
@@ -326,8 +326,6 @@ button {
   animation: heroFadeIn 1s ease both;
 }
 
-/* MOCKUP COMMON */
-
 .mockup {
   position: absolute;
   width: 285px;
@@ -367,8 +365,6 @@ button {
   z-index: 3;
 }
 
-/* BROWSER BAR */
-
 .browser-bar {
   height: 23px;
   display: flex;
@@ -385,8 +381,6 @@ button {
   border-radius: 50%;
   background: #aab4c4;
 }
-
-/* MOCKUP CONTENT */
 
 .mockup-content {
   height: calc(100% - 23px);
@@ -406,8 +400,6 @@ button {
   margin-top: 15px;
   font-weight: 800;
 }
-
-/* PORTFOLIO */
 
 .portfolio-preview {
   background: linear-gradient(135deg,#f4e9dc,#e9d3bf);
@@ -433,8 +425,6 @@ button {
   box-shadow: 0 8px 20px rgba(83,59,48,.15);
 }
 
-/* BUSINESS */
-
 .business-preview {
   background: linear-gradient(135deg,#e6f0ff,#cddfff);
   color: #173e76;
@@ -457,8 +447,6 @@ button {
   width: 70%;
   border-top: 3px solid #91a9c9;
 }
-
-/* SHOP */
 
 .shop-preview {
   background: linear-gradient(135deg,#e9f4ed,#d2e9da);
@@ -486,8 +474,6 @@ button {
 .shop-items b:nth-child(3) {
   background: #d0e4d5;
 }
-
-/* HERO ANIMATIONS */
 
 @keyframes heroFadeUp {
   from {
@@ -538,7 +524,7 @@ button {
 }
 
 /* ================================
-   CATEGORIES - PREMIUM DESIGN
+   CATEGORIES
 ================================ */
 
 .category-grid {
@@ -658,7 +644,7 @@ button {
 }
 
 /* ================================
-   FEATURED WEBSITES - PREMIUM
+   FEATURED WEBSITES
 ================================ */
 
 .featured-section,
@@ -675,8 +661,6 @@ button {
   margin-left: auto;
   margin-right: auto;
 }
-
-/* Search and filter */
 
 .search-row {
   display: flex;
@@ -718,16 +702,12 @@ button {
   cursor: pointer;
 }
 
-/* Website cards grid */
-
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 25px;
 }
-
-/* Individual website card */
 
 .product-card {
   position: relative;
@@ -750,8 +730,6 @@ button {
   border-color: rgba(37,99,235,.4);
   box-shadow: 0 18px 40px rgba(23,32,51,.11);
 }
-
-/* Website preview area */
 
 .product-image {
   position: relative;
@@ -814,8 +792,6 @@ button {
   transform: scale(1.05);
 }
 
-/* Website information */
-
 .product-info {
   display: flex;
   flex: 1;
@@ -854,8 +830,6 @@ button {
   min-height: 63px;
 }
 
-/* Price */
-
 .product-bottom {
   display: flex;
   justify-content: space-between;
@@ -871,8 +845,6 @@ button {
   font-weight: 800;
   letter-spacing: -.6px;
 }
-
-/* Action buttons */
 
 .product-actions {
   display: flex;
@@ -922,8 +894,6 @@ button {
   box-shadow: 0 7px 16px rgba(37,99,235,.22);
 }
 
-/* View all button */
-
 .view-all {
   display: flex;
   margin: 38px auto 0;
@@ -935,38 +905,132 @@ button {
 }
 
 /* ================================
-   HOW IT WORKS
+   HOW IT WORKS - PREMIUM DESIGN
 ================================ */
 
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 18px;
+.how-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(37,99,235,.045), transparent 25%),
+    radial-gradient(circle at 92% 85%, rgba(37,99,235,.045), transparent 25%),
+    #f5f7fb;
 }
+
+.how-section .section-heading {
+  margin-bottom: 50px;
+}
+
+.steps-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Connecting line */
+
+.steps-grid::before {
+  content: "";
+  position: absolute;
+  top: 47px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(37,99,235,.12),
+    rgba(37,99,235,.4),
+    rgba(37,99,235,.12)
+  );
+}
+
+/* Individual step card */
 
 .step-card {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 25px;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 245px;
+  padding: 28px 22px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e3e9f3;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(23,32,51,.04);
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
 }
 
-.step-card span {
-  color: var(--primary);
-  font-weight: 800;
-  font-size: 12px;
+.step-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(37,99,235,.45);
+  box-shadow: 0 17px 35px rgba(37,99,235,.10);
 }
+
+/* Step number circle */
+
+.step-card > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 23px;
+  color: var(--primary);
+  background: #edf3ff;
+  border: 5px solid #ffffff;
+  outline: 1px solid #dce7fb;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(37,99,235,.10);
+  transition:
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.step-card:hover > span {
+  color: #ffffff;
+  background: var(--primary);
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(37,99,235,.22);
+}
+
+/* Step heading */
 
 .step-card h3 {
-  font-size: 16px;
-  margin: 16px 0 7px;
+  color: var(--dark);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -.3px;
+  transition: color .25s ease;
 }
+
+.step-card:hover h3 {
+  color: var(--primary);
+}
+
+/* Step description */
 
 .step-card p {
-  font-size: 12px;
+  max-width: 230px;
+  margin: auto;
   color: var(--text);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-/* ABOUT */
+/* ================================
+   ABOUT
+================================ */
 
 .about-section {
   display: grid;
@@ -1004,7 +1068,9 @@ button {
   font-size: 13px;
 }
 
-/* FAQ */
+/* ================================
+   FAQ
+================================ */
 
 .faq-list {
   max-width: 800px;
@@ -1028,7 +1094,9 @@ button {
   font-size: 13px;
 }
 
-/* CONTACT */
+/* ================================
+   CONTACT
+================================ */
 
 .contact-section {
   text-align: center;
@@ -1040,7 +1108,9 @@ button {
   color: #8993a5;
 }
 
-/* PURCHASES */
+/* ================================
+   PURCHASES
+================================ */
 
 .empty-state {
   text-align: center;
@@ -1401,7 +1471,16 @@ button {
   }
 
   .steps-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .steps-grid::before {
+    display: none;
+  }
+
+  .step-card {
+    min-height: 225px;
   }
 }
 
@@ -1561,6 +1640,35 @@ button {
   .small-button {
     padding: 11px 6px;
     font-size: 11px;
+  }
+
+  /* HOW IT WORKS MOBILE */
+
+  .how-section .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .steps-grid {
+    gap: 16px;
+  }
+
+  .step-card {
+    min-height: auto;
+    padding: 25px 20px;
+  }
+
+  .step-card > span {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+  }
+
+  .step-card h3 {
+    font-size: 17px;
+  }
+
+  .step-card p {
+    font-size: 12px;
   }
 
   .about-section {
