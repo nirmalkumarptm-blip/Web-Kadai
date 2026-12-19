@@ -90,6 +90,7 @@ function toggleMenu() {
     "aria-label",
     isOpen ? "Close navigation menu" : "Open navigation menu"
   );
+
   menuButton.textContent = isOpen ? "✕" : "☰";
 }
 
@@ -100,6 +101,7 @@ function closeMenu() {
   if (!navLinks || !menuButton) return;
 
   navLinks.classList.remove("active");
+
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "Open navigation menu");
   menuButton.textContent = "☰";
@@ -116,9 +118,10 @@ function updateActiveNavigation() {
 
   const header = document.querySelector(".header");
   const headerHeight = header ? header.offsetHeight : 0;
+
   const activationPoint = headerHeight + 120;
 
-  let currentSection = "home";
+  const sections = [];
 
   navLinks.forEach(link => {
     const targetId = link.getAttribute("href");
@@ -129,15 +132,25 @@ function updateActiveNavigation() {
 
     if (!section) return;
 
-    const sectionTop = section.getBoundingClientRect().top;
+    sections.push({
+      id: targetId.substring(1),
+      top: section.getBoundingClientRect().top
+    });
+  });
 
-    if (sectionTop <= activationPoint) {
-      currentSection = targetId.substring(1);
+  sections.sort((a, b) => a.top - b.top);
+
+  let currentSection = "home";
+
+  sections.forEach(section => {
+    if (section.top <= activationPoint) {
+      currentSection = section.id;
     }
   });
 
   navLinks.forEach(link => {
-    const isActive = link.getAttribute("href") === "#" + currentSection;
+    const isActive =
+      link.getAttribute("href") === "#" + currentSection;
 
     if (isActive) {
       link.setAttribute("aria-current", "page");
@@ -151,41 +164,43 @@ function updateActiveNavigation() {
   });
 }
 
-// Close mobile menu after navigation link click
+// Close mobile menu after navigation
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     closeMenu();
 
-    // Update active navigation after the browser moves to the section
-    window.setTimeout(updateActiveNavigation, 100);
+    window.setTimeout(updateActiveNavigation, 150);
   });
 });
 
 // Close menu when clicking outside header
-document.addEventListener("click", function(event) {
+document.addEventListener("click", event => {
   const navContainer = document.querySelector(".nav-container");
 
-  if (navContainer && !navContainer.contains(event.target)) {
+  if (
+    navContainer &&
+    !navContainer.contains(event.target)
+  ) {
     closeMenu();
   }
 });
 
-// Close menu and cart with Escape key
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeMenu();
-    closeCart();
+// Close menu and overlays with Escape key
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
 
-    document.querySelectorAll(".modal.active").forEach(modal => {
-      modal.classList.remove("active");
-    });
-  }
+  closeMenu();
+  closeCart();
+
+  document.querySelectorAll(".modal.active").forEach(modal => {
+    modal.classList.remove("active");
+  });
 });
 
-// Update active link while scrolling
+// Update active navigation while scrolling
 let navigationUpdateRequested = false;
 
-window.addEventListener("scroll", function() {
+window.addEventListener("scroll", () => {
   if (navigationUpdateRequested) return;
 
   navigationUpdateRequested = true;
@@ -217,14 +232,25 @@ function renderProducts() {
     product.category.toLowerCase().includes(search)
   );
 
-  if (sort === "low") filtered.sort((a, b) => a.price - b.price);
-  if (sort === "high") filtered.sort((a, b) => b.price - a.price);
-  if (sort === "new") filtered.sort((a, b) => b.id - a.id);
+  if (sort === "low") {
+    filtered.sort((a, b) => a.price - b.price);
+  }
 
-  if (!showAll) filtered = filtered.slice(0, 6);
+  if (sort === "high") {
+    filtered.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === "new") {
+    filtered.sort((a, b) => b.id - a.id);
+  }
+
+  if (!showAll) {
+    filtered = filtered.slice(0, 6);
+  }
 
   if (!filtered.length) {
-    grid.innerHTML = '<div class="empty-state">No matching websites found.</div>';
+    grid.innerHTML =
+      '<div class="empty-state">No matching websites found.</div>';
     return;
   }
 
@@ -233,17 +259,27 @@ function renderProducts() {
       <div class="product-image" style="background:${product.color}">
         <span>${product.preview}</span>
       </div>
+
       <div class="product-info">
         <span class="product-category">${product.category}</span>
+
         <h3>${product.name}</h3>
+
         <p>${product.description}</p>
+
         <div class="product-bottom">
           <span class="price">${formatPrice(product.price)}</span>
           <span class="product-category">Ready-made</span>
         </div>
+
         <div class="product-actions">
-          <button class="small-button" onclick="showDetails(${product.id})">View Details</button>
-          <button class="small-button buy" onclick="addToCart(${product.id})">Add to Cart</button>
+          <button class="small-button" onclick="showDetails(${product.id})">
+            View Details
+          </button>
+
+          <button class="small-button buy" onclick="addToCart(${product.id})">
+            Add to Cart
+          </button>
         </div>
       </div>
     </article>
@@ -262,6 +298,7 @@ function filterCategory(category) {
 
   searchInput.value = category;
   showAll = true;
+
   renderProducts();
 
   document.getElementById("explore").scrollIntoView({
@@ -271,27 +308,43 @@ function filterCategory(category) {
 
 function showDetails(id) {
   const product = products.find(item => item.id === id);
+
   if (!product) return;
 
   document.getElementById("productDetails").innerHTML = `
     <div class="product-image" style="background:${product.color};height:220px">
       <span>${product.preview}</span>
     </div>
+
     <span class="product-category">${product.category}</span>
+
     <h2 style="margin:12px 0">${product.name}</h2>
+
     <p>${product.description}</p>
+
     <h3 style="margin-top:20px">Features</h3>
+
     <ul style="padding:15px 20px">
       ${product.features.map(feature => `<li>${feature}</li>`).join("")}
     </ul>
+
     <p><strong>Technologies:</strong> ${product.technology}</p>
+
     <p><strong>Licence:</strong> Single Customer Use. No redistribution or resale.</p>
+
     <h2 style="margin:18px 0">${formatPrice(product.price)}</h2>
+
     <p style="font-size:12px;color:#64748b;margin-bottom:15px">
       Demo listing only. Actual preview and downloadable files will be added by the administrator.
     </p>
-    <button class="primary-button" onclick="addToCart(${product.id});closeModal('productModal')">Add to Cart</button>
-    <button class="secondary-button" onclick="contactBeforePurchase('${product.name.replace(/'/g, "\\'")}')">Contact Before Purchase</button>
+
+    <button class="primary-button" onclick="addToCart(${product.id});closeModal('productModal')">
+      Add to Cart
+    </button>
+
+    <button class="secondary-button" onclick="contactBeforePurchase('${product.name.replace(/'/g, "\\'")}')">
+      Contact Before Purchase
+    </button>
   `;
 
   openModal("productModal");
@@ -303,6 +356,7 @@ function showDetails(id) {
 
 function addToCart(id) {
   const product = products.find(item => item.id === id);
+
   if (!product) return;
 
   const existing = cart.find(item => item.id === id);
@@ -313,7 +367,9 @@ function addToCart(id) {
   }
 
   cart.push({ ...product });
+
   updateCart();
+
   alert("Website added to your cart.");
 }
 
@@ -332,17 +388,28 @@ function updateCart() {
   cartCount.textContent = cart.length;
 
   if (!cart.length) {
-    items.innerHTML = '<div class="empty-state">Your cart is empty.</div>';
+    items.innerHTML =
+      '<div class="empty-state">Your cart is empty.</div>';
   } else {
     items.innerHTML = cart.map(item => `
       <div class="cart-item">
-        <div><strong>${item.name}</strong><br>${formatPrice(item.price)}</div>
-        <button onclick="removeFromCart(${item.id})">Remove</button>
+        <div>
+          <strong>${item.name}</strong><br>
+          ${formatPrice(item.price)}
+        </div>
+
+        <button onclick="removeFromCart(${item.id})">
+          Remove
+        </button>
       </div>
     `).join("");
   }
 
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  const total = cart.reduce(
+    (sum, item) => sum + item.price,
+    0
+  );
+
   cartTotal.textContent = formatPrice(total);
 }
 
@@ -355,6 +422,7 @@ function toggleCart() {
   const isOpen = drawer.classList.toggle("active");
 
   overlay.classList.toggle("active", isOpen);
+
   drawer.setAttribute("aria-hidden", String(!isOpen));
 }
 
@@ -366,6 +434,7 @@ function closeCart() {
 
   drawer.classList.remove("active");
   overlay.classList.remove("active");
+
   drawer.setAttribute("aria-hidden", "true");
 }
 
@@ -378,15 +447,19 @@ function checkout() {
   if (!currentUser) {
     closeCart();
     openAuth("login");
+
     alert("Please login before checkout.");
     return;
   }
 
-  alert("Checkout is not connected yet. Firebase and secure payment integration are required.");
+  alert(
+    "Checkout is not connected yet. Firebase and secure payment integration are required."
+  );
 }
 
 function contactBeforePurchase(productName) {
   const subject = encodeURIComponent("Enquiry about " + productName);
+
   const body = encodeURIComponent(
     "Hello WEB KADAI team,\nI would like to know more about " + productName + "."
   );
@@ -401,12 +474,18 @@ function contactBeforePurchase(productName) {
 
 function openModal(id) {
   const modal = document.getElementById(id);
-  if (modal) modal.classList.add("active");
+
+  if (modal) {
+    modal.classList.add("active");
+  }
 }
 
 function closeModal(id) {
   const modal = document.getElementById(id);
-  if (modal) modal.classList.remove("active");
+
+  if (modal) {
+    modal.classList.remove("active");
+  }
 }
 
 function openAuth(mode) {
@@ -430,7 +509,7 @@ function openAuth(mode) {
   openModal("authModal");
 }
 
-document.getElementById("authForm").addEventListener("submit", function(event) {
+document.getElementById("authForm").addEventListener("submit", event => {
   event.preventDefault();
 
   document.getElementById("authMessage").textContent =
@@ -439,6 +518,7 @@ document.getElementById("authForm").addEventListener("submit", function(event) {
 
 function forgotPassword(event) {
   event.preventDefault();
+
   alert("Password reset will be enabled after Firebase integration.");
 }
 
@@ -457,6 +537,7 @@ document.querySelectorAll(".modal").forEach(modal => {
 
 function renderPurchases() {
   const purchaseList = document.getElementById("purchaseList");
+
   if (!purchaseList) return;
 
   purchaseList.textContent = currentUser
