@@ -20,8 +20,8 @@
            style="display:block;width:180px;height:60px;object-fit:contain;">
     </a>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" aria-current="page">Home</a>
       <a href="#explore">Explore Websites</a>
       <a href="#categories">Categories</a>
       <a href="#about">About Us</a>
@@ -30,14 +30,20 @@
     </nav>
 
     <div class="nav-actions">
-      <button class="cart-button" onclick="toggleCart()">
-        Cart <span id="cartCount">0</span>
+      <button type="button" class="cart-button" onclick="toggleCart()" aria-label="Open shopping cart">
+        Cart <span id="cartCount" aria-live="polite">0</span>
       </button>
-      <button class="login-button" onclick="openAuth('login')">Login</button>
-      <button class="signup-button" onclick="openAuth('signup')">Sign Up</button>
+      <button type="button" class="login-button" onclick="openAuth('login')">Login</button>
+      <button type="button" class="signup-button" onclick="openAuth('signup')">Sign Up</button>
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <button
+      type="button"
+      class="menu-toggle"
+      onclick="toggleMenu()"
+      aria-label="Open navigation menu"
+      aria-controls="navLinks"
+      aria-expanded="false">☰</button>
   </div>
 </header>
 
@@ -97,45 +103,25 @@
 
     <div class="category-grid">
       <button class="category-card" onclick="filterCategory('Portfolio')">
-        <span>01</span>
-        <h3>Portfolio</h3>
-        <p>Showcase your work</p>
+        <span>01</span><h3>Portfolio</h3><p>Showcase your work</p>
       </button>
-
       <button class="category-card" onclick="filterCategory('Business')">
-        <span>02</span>
-        <h3>Business</h3>
-        <p>Build your brand</p>
+        <span>02</span><h3>Business</h3><p>Build your brand</p>
       </button>
-
       <button class="category-card" onclick="filterCategory('E-commerce')">
-        <span>03</span>
-        <h3>E-commerce</h3>
-        <p>Sell products online</p>
+        <span>03</span><h3>E-commerce</h3><p>Sell products online</p>
       </button>
-
       <button class="category-card" onclick="filterCategory('Restaurant')">
-        <span>04</span>
-        <h3>Restaurant</h3>
-        <p>Present your food business</p>
+        <span>04</span><h3>Restaurant</h3><p>Present your food business</p>
       </button>
-
       <button class="category-card" onclick="filterCategory('Education')">
-        <span>05</span>
-        <h3>Education</h3>
-        <p>Learning platforms</p>
+        <span>05</span><h3>Education</h3><p>Learning platforms</p>
       </button>
-
       <button class="category-card" onclick="filterCategory('Real Estate')">
-        <span>06</span>
-        <h3>Real Estate</h3>
-        <p>Property websites</p>
+        <span>06</span><h3>Real Estate</h3><p>Property websites</p>
       </button>
-
       <button class="category-card" onclick="filterCategory('Clinic')">
-        <span>07</span>
-        <h3>Clinic</h3>
-        <p>Healthcare and medical websites</p>
+        <span>07</span><h3>Clinic</h3><p>Healthcare and medical websites</p>
       </button>
     </div>
   </section>
@@ -282,7 +268,7 @@
 <!-- PRODUCT DETAILS MODAL -->
 <div class="modal" id="productModal">
   <div class="modal-content large-modal">
-    <button class="close-modal" onclick="closeModal('productModal')">×</button>
+    <button class="close-modal" onclick="closeModal('productModal')" aria-label="Close product details">×</button>
     <div id="productDetails"></div>
   </div>
 </div>
@@ -290,7 +276,7 @@
 <!-- AUTH MODAL -->
 <div class="modal" id="authModal">
   <div class="modal-content auth-content">
-    <button class="close-modal" onclick="closeModal('authModal')">×</button>
+    <button class="close-modal" onclick="closeModal('authModal')" aria-label="Close login window">×</button>
     <h2 id="authTitle">Login</h2>
 
     <form id="authForm">
@@ -301,7 +287,7 @@
       <button class="primary-button full-button" type="submit" id="authSubmit">Login</button>
     </form>
 
-    <button class="google-button" onclick="alert('Google login will be enabled with Firebase.')">Continue with Google</button>
+    <button type="button" class="google-button" onclick="alert('Google login will be enabled with Firebase.')">Continue with Google</button>
 
     <p id="authSwitch">Don't have an account? <a href="#" onclick="openAuth('signup')">Sign Up</a></p>
     <p id="authMessage" class="form-message"></p>
@@ -311,10 +297,10 @@
 <!-- CART DRAWER -->
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 
-<aside class="cart-drawer" id="cartDrawer">
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
   <div class="cart-header">
     <h2>Your Cart</h2>
-    <button onclick="toggleCart()">×</button>
+    <button type="button" onclick="toggleCart()" aria-label="Close shopping cart">×</button>
   </div>
 
   <div id="cartItems"></div>
@@ -324,8 +310,8 @@
     <strong id="cartTotal">₹0</strong>
   </div>
 
-  <button class="primary-button full-button" onclick="checkout()">Proceed to Checkout</button>
-  <button class="text-button" onclick="closeCart()">Continue Shopping</button>
+  <button type="button" class="primary-button full-button" onclick="checkout()">Proceed to Checkout</button>
+  <button type="button" class="text-button" onclick="closeCart()">Continue Shopping</button>
 </aside>
 
 <script src="script.js"></script>
