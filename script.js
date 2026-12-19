@@ -83,7 +83,9 @@ function toggleMenu() {
 
   if (!navLinks || !menuButton) return;
 
-  const isOpen = navLinks.classList.toggle("active");
+  const isOpen = !navLinks.classList.contains("active");
+
+  navLinks.classList.toggle("active", isOpen);
 
   menuButton.setAttribute("aria-expanded", String(isOpen));
   menuButton.setAttribute(
@@ -119,9 +121,11 @@ function updateActiveNavigation() {
   const header = document.querySelector(".header");
   const headerHeight = header ? header.offsetHeight : 0;
 
-  const activationPoint = headerHeight + 120;
+  const activationPoint =
+    window.scrollY + headerHeight + 120;
 
-  const sections = [];
+  let currentSection = "home";
+  let closestSectionPosition = -Infinity;
 
   navLinks.forEach(link => {
     const targetId = link.getAttribute("href");
@@ -132,19 +136,15 @@ function updateActiveNavigation() {
 
     if (!section) return;
 
-    sections.push({
-      id: targetId.substring(1),
-      top: section.getBoundingClientRect().top
-    });
-  });
+    const sectionPosition =
+      section.getBoundingClientRect().top + window.scrollY;
 
-  sections.sort((a, b) => a.top - b.top);
-
-  let currentSection = "home";
-
-  sections.forEach(section => {
-    if (section.top <= activationPoint) {
-      currentSection = section.id;
+    if (
+      sectionPosition <= activationPoint &&
+      sectionPosition > closestSectionPosition
+    ) {
+      closestSectionPosition = sectionPosition;
+      currentSection = targetId.substring(1);
     }
   });
 
@@ -419,8 +419,9 @@ function toggleCart() {
 
   if (!drawer || !overlay) return;
 
-  const isOpen = drawer.classList.toggle("active");
+  const isOpen = !drawer.classList.contains("active");
 
+  drawer.classList.toggle("active", isOpen);
   overlay.classList.toggle("active", isOpen);
 
   drawer.setAttribute("aria-hidden", String(!isOpen));
