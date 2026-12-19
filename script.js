@@ -47,6 +47,20 @@ const products = [
     color: "#f0ebff", preview: "REAL ESTATE",
     features: ["Property showcase", "Property details", "Contact section"],
     technology: "HTML, CSS, JavaScript"
+  },
+  {
+    id: 7, name: "Modern Clinic Website",
+    category: "Clinic", price: 1599,
+    description: "A professional healthcare website for clinics, dental centres and medical practices.",
+    color: "#e5f5f7", preview: "HEALTHCARE",
+    features: [
+      "Doctor and clinic introduction",
+      "Medical services section",
+      "Appointment booking UI",
+      "Contact and location section",
+      "Responsive design"
+    ],
+    technology: "HTML, CSS, JavaScript"
   }
 ];
 
