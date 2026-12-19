@@ -68,11 +68,15 @@ let cart = [];
 let currentUser = null;
 let showAll = false;
 
+// PRICE FORMAT
 function formatPrice(price) {
   return "₹" + price.toLocaleString("en-IN");
 }
 
-// MOBILE MENU
+// ==================================
+// HEADER - MOBILE NAVIGATION
+// ==================================
+
 function toggleMenu() {
   const navLinks = document.getElementById("navLinks");
   const menuButton = document.querySelector(".menu-toggle");
@@ -82,6 +86,10 @@ function toggleMenu() {
   const isOpen = navLinks.classList.toggle("active");
 
   menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
   menuButton.textContent = isOpen ? "✕" : "☰";
 }
 
@@ -93,38 +101,116 @@ function closeMenu() {
 
   navLinks.classList.remove("active");
   menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation menu");
   menuButton.textContent = "☰";
 }
 
-// Close menu after clicking navigation links
+// ==================================
+// HEADER - ACTIVE NAVIGATION
+// ==================================
+
+function updateActiveNavigation() {
+  const navLinks = document.querySelectorAll(".nav-links a");
+
+  if (!navLinks.length) return;
+
+  const header = document.querySelector(".header");
+  const headerHeight = header ? header.offsetHeight : 0;
+  const activationPoint = headerHeight + 120;
+
+  let currentSection = "home";
+
+  navLinks.forEach(link => {
+    const targetId = link.getAttribute("href");
+
+    if (!targetId || !targetId.startsWith("#")) return;
+
+    const section = document.querySelector(targetId);
+
+    if (!section) return;
+
+    const sectionTop = section.getBoundingClientRect().top;
+
+    if (sectionTop <= activationPoint) {
+      currentSection = targetId.substring(1);
+    }
+  });
+
+  navLinks.forEach(link => {
+    const isActive = link.getAttribute("href") === "#" + currentSection;
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+      link.style.color = "#2563eb";
+      link.style.fontWeight = "800";
+    } else {
+      link.removeAttribute("aria-current");
+      link.style.color = "";
+      link.style.fontWeight = "";
+    }
+  });
+}
+
+// Close mobile menu after navigation link click
 document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", closeMenu);
+  link.addEventListener("click", () => {
+    closeMenu();
+
+    // Update active navigation after the browser moves to the section
+    window.setTimeout(updateActiveNavigation, 100);
+  });
 });
 
-// Close menu when clicking outside navigation
+// Close menu when clicking outside header
 document.addEventListener("click", function(event) {
   const navContainer = document.querySelector(".nav-container");
 
-  if (
-    navContainer &&
-    !navContainer.contains(event.target)
-  ) {
+  if (navContainer && !navContainer.contains(event.target)) {
     closeMenu();
   }
 });
 
-// Close menu with Escape key
+// Close menu and cart with Escape key
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") {
     closeMenu();
+    closeCart();
+
+    document.querySelectorAll(".modal.active").forEach(modal => {
+      modal.classList.remove("active");
+    });
   }
 });
 
+// Update active link while scrolling
+let navigationUpdateRequested = false;
+
+window.addEventListener("scroll", function() {
+  if (navigationUpdateRequested) return;
+
+  navigationUpdateRequested = true;
+
+  window.requestAnimationFrame(() => {
+    updateActiveNavigation();
+    navigationUpdateRequested = false;
+  });
+}, { passive: true });
+
+window.addEventListener("resize", updateActiveNavigation);
+
+// ==================================
 // PRODUCTS
+// ==================================
+
 function renderProducts() {
   const grid = document.getElementById("productGrid");
-  const search = document.getElementById("searchInput").value.toLowerCase();
-  const sort = document.getElementById("sortSelect").value;
+  const searchInput = document.getElementById("searchInput");
+  const sortSelect = document.getElementById("sortSelect");
+
+  if (!grid || !searchInput || !sortSelect) return;
+
+  const search = searchInput.value.toLowerCase().trim();
+  const sort = sortSelect.value;
 
   let filtered = products.filter(product =>
     product.name.toLowerCase().includes(search) ||
@@ -170,10 +256,17 @@ function showAllProducts() {
 }
 
 function filterCategory(category) {
-  document.getElementById("searchInput").value = category;
+  const searchInput = document.getElementById("searchInput");
+
+  if (!searchInput) return;
+
+  searchInput.value = category;
   showAll = true;
   renderProducts();
-  document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+
+  document.getElementById("explore").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 function showDetails(id) {
@@ -204,7 +297,10 @@ function showDetails(id) {
   openModal("productModal");
 }
 
+// ==================================
 // CART
+// ==================================
+
 function addToCart(id) {
   const product = products.find(item => item.id === id);
   if (!product) return;
@@ -227,9 +323,13 @@ function removeFromCart(id) {
 }
 
 function updateCart() {
-  document.getElementById("cartCount").textContent = cart.length;
-
+  const cartCount = document.getElementById("cartCount");
   const items = document.getElementById("cartItems");
+  const cartTotal = document.getElementById("cartTotal");
+
+  if (!cartCount || !items || !cartTotal) return;
+
+  cartCount.textContent = cart.length;
 
   if (!cart.length) {
     items.innerHTML = '<div class="empty-state">Your cart is empty.</div>';
@@ -243,17 +343,30 @@ function updateCart() {
   }
 
   const total = cart.reduce((sum, item) => sum + item.price, 0);
-  document.getElementById("cartTotal").textContent = formatPrice(total);
+  cartTotal.textContent = formatPrice(total);
 }
 
 function toggleCart() {
-  document.getElementById("cartDrawer").classList.toggle("active");
-  document.getElementById("cartOverlay").classList.toggle("active");
+  const drawer = document.getElementById("cartDrawer");
+  const overlay = document.getElementById("cartOverlay");
+
+  if (!drawer || !overlay) return;
+
+  const isOpen = drawer.classList.toggle("active");
+
+  overlay.classList.toggle("active", isOpen);
+  drawer.setAttribute("aria-hidden", String(!isOpen));
 }
 
 function closeCart() {
-  document.getElementById("cartDrawer").classList.remove("active");
-  document.getElementById("cartOverlay").classList.remove("active");
+  const drawer = document.getElementById("cartDrawer");
+  const overlay = document.getElementById("cartOverlay");
+
+  if (!drawer || !overlay) return;
+
+  drawer.classList.remove("active");
+  overlay.classList.remove("active");
+  drawer.setAttribute("aria-hidden", "true");
 }
 
 function checkout() {
@@ -274,37 +387,52 @@ function checkout() {
 
 function contactBeforePurchase(productName) {
   const subject = encodeURIComponent("Enquiry about " + productName);
-  const body = encodeURIComponent("Hello WEB KADAI team,\nI would like to know more about " + productName + ".");
-  window.location.href = "mailto:support@webkadai.com?subject=" + subject + "&body=" + body;
+  const body = encodeURIComponent(
+    "Hello WEB KADAI team,\nI would like to know more about " + productName + "."
+  );
+
+  window.location.href =
+    "mailto:support@webkadai.com?subject=" + subject + "&body=" + body;
 }
 
+// ==================================
 // MODALS
+// ==================================
+
 function openModal(id) {
-  document.getElementById(id).classList.add("active");
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.add("active");
 }
 
 function closeModal(id) {
-  document.getElementById(id).classList.remove("active");
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove("active");
 }
 
 function openAuth(mode) {
   const signup = mode === "signup";
 
-  document.getElementById("authTitle").textContent = signup ? "Create Account" : "Welcome Back";
+  document.getElementById("authTitle").textContent =
+    signup ? "Create Account" : "Welcome Back";
+
   document.getElementById("authName").hidden = !signup;
   document.getElementById("authName").required = signup;
-  document.getElementById("authSubmit").textContent = signup ? "Create Account" : "Login";
+
+  document.getElementById("authSubmit").textContent =
+    signup ? "Create Account" : "Login";
 
   document.getElementById("authSwitch").innerHTML = signup
-    ? 'Already have an account? <a href="#" onclick="openAuth(\'login\')">Login</a>'
-    : 'Don\'t have an account? <a href="#" onclick="openAuth(\'signup\')">Sign Up</a>';
+    ? 'Already have an account? <a href="#" onclick="openAuth(\'login\');return false;">Login</a>'
+    : 'Don\'t have an account? <a href="#" onclick="openAuth(\'signup\');return false;">Sign Up</a>';
 
   document.getElementById("authMessage").textContent = "";
+
   openModal("authModal");
 }
 
 document.getElementById("authForm").addEventListener("submit", function(event) {
   event.preventDefault();
+
   document.getElementById("authMessage").textContent =
     "Authentication is not connected yet. Firebase integration is the next step.";
 });
@@ -323,16 +451,24 @@ document.querySelectorAll(".modal").forEach(modal => {
   });
 });
 
+// ==================================
 // PURCHASES
+// ==================================
+
 function renderPurchases() {
   const purchaseList = document.getElementById("purchaseList");
+  if (!purchaseList) return;
 
   purchaseList.textContent = currentUser
     ? "No completed purchases yet."
     : "Please log in to view your purchases.";
 }
 
+// ==================================
 // INITIALIZE
+// ==================================
+
 updateCart();
 renderProducts();
 renderPurchases();
+updateActiveNavigation();
