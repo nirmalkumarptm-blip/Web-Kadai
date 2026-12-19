@@ -905,7 +905,7 @@ button {
 }
 
 /* ================================
-   HOW IT WORKS - PREMIUM DESIGN
+   HOW IT WORKS
 ================================ */
 
 .how-section {
@@ -929,8 +929,6 @@ button {
   align-items: stretch;
 }
 
-/* Connecting line */
-
 .steps-grid::before {
   content: "";
   position: absolute;
@@ -945,8 +943,6 @@ button {
     rgba(37,99,235,.12)
   );
 }
-
-/* Individual step card */
 
 .step-card {
   position: relative;
@@ -970,8 +966,6 @@ button {
   border-color: rgba(37,99,235,.45);
   box-shadow: 0 17px 35px rgba(37,99,235,.10);
 }
-
-/* Step number circle */
 
 .step-card > span {
   position: relative;
@@ -1003,8 +997,6 @@ button {
   box-shadow: 0 8px 20px rgba(37,99,235,.22);
 }
 
-/* Step heading */
-
 .step-card h3 {
   color: var(--dark);
   font-size: 17px;
@@ -1018,8 +1010,6 @@ button {
   color: var(--primary);
 }
 
-/* Step description */
-
 .step-card p {
   max-width: 230px;
   margin: auto;
@@ -1029,43 +1019,116 @@ button {
 }
 
 /* ================================
-   ABOUT
+   ABOUT - PREMIUM DESIGN
 ================================ */
 
 .about-section {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 65px;
   align-items: center;
+  isolation: isolate;
+}
+
+.about-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.about-content .eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
 }
 
 .about-content h2 {
-  font-size: 36px;
+  max-width: 580px;
+  color: var(--dark);
+  font-size: clamp(30px, 3vw, 40px);
   line-height: 1.2;
-  margin: 12px 0;
+  letter-spacing: -1.3px;
+  font-weight: 800;
+  margin: 12px 0 20px;
 }
 
 .about-content p {
   color: var(--text);
   font-size: 14px;
+  line-height: 1.95;
+  margin-bottom: 15px;
 }
 
 .about-highlight {
-  background: #edf3ff;
-  border-radius: 14px;
-  padding: 35px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 265px;
+  padding: 38px 35px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,255,255,.65), transparent 38%),
+    linear-gradient(145deg, #edf3ff 0%, #e3edff 100%);
+  border: 1px solid #d7e4fb;
+  border-radius: 20px;
+  box-shadow: 0 14px 35px rgba(37,99,235,.075);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.about-highlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 25px;
+  bottom: 25px;
+  width: 4px;
+  background: var(--primary);
+  border-radius: 0 5px 5px 0;
+}
+
+.about-highlight::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  right: -65px;
+  bottom: -70px;
+  border: 1px solid rgba(37,99,235,.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(37,99,235,.025),
+    0 0 0 38px rgba(37,99,235,.02);
+}
+
+.about-highlight:hover {
+  transform: translateY(-6px);
+  border-color: rgba(37,99,235,.4);
+  box-shadow: 0 20px 42px rgba(37,99,235,.12);
 }
 
 .about-highlight strong {
-  font-size: 25px;
+  position: relative;
+  color: var(--primary);
+  font-size: 29px;
+  line-height: 1.25;
+  letter-spacing: -.8px;
+  font-weight: 800;
 }
 
 .about-highlight span {
-  color: var(--text);
+  position: relative;
+  max-width: 310px;
+  color: #536b91;
   font-size: 13px;
+  line-height: 1.8;
 }
 
 /* ================================
@@ -1482,6 +1545,11 @@ button {
   .step-card {
     min-height: 225px;
   }
+
+  .about-section {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 35px;
+  }
 }
 
 /* ================================
@@ -1671,13 +1739,35 @@ button {
     font-size: 12px;
   }
 
+  /* ABOUT MOBILE */
+
   .about-section {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 28px;
   }
 
   .about-content h2 {
     font-size: 30px;
+    margin-bottom: 16px;
+  }
+
+  .about-content p {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .about-highlight {
+    min-height: 220px;
+    padding: 30px 27px;
+    border-radius: 16px;
+  }
+
+  .about-highlight strong {
+    font-size: 26px;
+  }
+
+  .about-highlight span {
+    font-size: 12px;
   }
 
   .footer-grid {
