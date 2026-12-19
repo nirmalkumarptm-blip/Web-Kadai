@@ -156,15 +156,21 @@ function updateActiveNavigation() {
       link.setAttribute("aria-current", "page");
       link.style.color = "#2563eb";
       link.style.fontWeight = "800";
+      link.style.textDecoration = "underline";
+      link.style.textDecorationColor = "#2563eb";
+      link.style.textUnderlineOffset = "6px";
     } else {
       link.removeAttribute("aria-current");
       link.style.color = "";
       link.style.fontWeight = "";
+      link.style.textDecoration = "";
+      link.style.textDecorationColor = "";
+      link.style.textUnderlineOffset = "";
     }
   });
 }
 
-// Close mobile menu after navigation
+// Navigation link click
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     closeMenu();
@@ -197,7 +203,7 @@ document.addEventListener("keydown", event => {
   });
 });
 
-// Update active navigation while scrolling
+// Active navigation on scroll
 let navigationUpdateRequested = false;
 
 window.addEventListener("scroll", () => {
@@ -492,30 +498,52 @@ function closeModal(id) {
 function openAuth(mode) {
   const signup = mode === "signup";
 
-  document.getElementById("authTitle").textContent =
+  const authTitle = document.getElementById("authTitle");
+  const authName = document.getElementById("authName");
+  const authSubmit = document.getElementById("authSubmit");
+  const authSwitch = document.getElementById("authSwitch");
+  const authMessage = document.getElementById("authMessage");
+
+  if (
+    !authTitle ||
+    !authName ||
+    !authSubmit ||
+    !authSwitch ||
+    !authMessage
+  ) return;
+
+  authTitle.textContent =
     signup ? "Create Account" : "Welcome Back";
 
-  document.getElementById("authName").hidden = !signup;
-  document.getElementById("authName").required = signup;
+  authName.hidden = !signup;
+  authName.required = signup;
 
-  document.getElementById("authSubmit").textContent =
+  authSubmit.textContent =
     signup ? "Create Account" : "Login";
 
-  document.getElementById("authSwitch").innerHTML = signup
+  authSwitch.innerHTML = signup
     ? 'Already have an account? <a href="#" onclick="openAuth(\'login\');return false;">Login</a>'
     : 'Don\'t have an account? <a href="#" onclick="openAuth(\'signup\');return false;">Sign Up</a>';
 
-  document.getElementById("authMessage").textContent = "";
+  authMessage.textContent = "";
 
   openModal("authModal");
 }
 
-document.getElementById("authForm").addEventListener("submit", event => {
-  event.preventDefault();
+const authForm = document.getElementById("authForm");
 
-  document.getElementById("authMessage").textContent =
-    "Authentication is not connected yet. Firebase integration is the next step.";
-});
+if (authForm) {
+  authForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const authMessage = document.getElementById("authMessage");
+
+    if (authMessage) {
+      authMessage.textContent =
+        "Authentication is not connected yet. Firebase integration is the next step.";
+    }
+  });
+}
 
 function forgotPassword(event) {
   event.preventDefault();
@@ -550,7 +578,18 @@ function renderPurchases() {
 // INITIALIZE
 // ==================================
 
-updateCart();
-renderProducts();
-renderPurchases();
-updateActiveNavigation();
+function initializeWebsite() {
+  const menuButton = document.querySelector(".menu-toggle");
+
+  if (menuButton) {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+  }
+
+  updateCart();
+  renderProducts();
+  renderPurchases();
+  updateActiveNavigation();
+}
+
+initializeWebsite();
